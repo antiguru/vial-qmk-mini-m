@@ -53,7 +53,7 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
 #ifndef DISABLE_NUMPAD_LAYER
 
 #ifdef VIA_ENABLE
-static void led_update_ports(led_t led_state) {
+void led_update_ports(led_t led_state) {
 #if defined(LED_NUM_LOCK_PIN) || defined(LED_CAPS_LOCK_PIN) || defined(LED_SCROLL_LOCK_PIN) || defined(LED_COMPOSE_PIN) || defined(LED_KANA_PIN)
 #    if LED_PIN_ON_STATE == 0
         // invert the whole thing to avoid having to conditionally !led_state.x later
