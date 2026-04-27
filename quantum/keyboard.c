@@ -608,7 +608,7 @@ uint8_t key_status[MATRIX_ROWS][MATRIX_COLS];
 #define CNT_KEY_STATUS_SEEN_AS_PRESSED(value) ((value)&1)
 #define WAS_KEY_STATUS_GHOSTING_BEFORE(value) ((value) == 1)
 #define KEY(row, col) key_status[row][col]
-#define EXISTS(row, col) (!!pgm_read_byte(&keymaps[0][row][col]))
+#define EXISTS(row, col) (keycode_at_keymap_location_raw(0, row, col) != KC_NO)
 
 static void deghost_advanced(uint32_t row, uint32_t col, bool pressed) {
     if (!EXISTS(row, col))
